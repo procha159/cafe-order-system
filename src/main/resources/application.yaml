@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: CafeOrderSystem
+  # No database or RabbitMQ settings needed locally: on bootRun, Spring Boot
+  # starts compose.yaml and reads the connection details from it.
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # Flyway owns the schema; Hibernate only checks it
+  mvc:
+    problemdetails:
+      enabled: true # consistent JSON error bodies
+
+management:
+  endpoint:
+    health:
+      show-details: always # local learning setup; restrict before deploying
